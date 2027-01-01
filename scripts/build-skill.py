@@ -50,6 +50,7 @@ def build(root: Path, output: Path):
         if len([p for p in files if p.suffix == '.md']) < 2:
             raise ValueError('No Markdown references found')
         output.parent.mkdir(parents=True, exist_ok=True)
+        output.unlink(missing_ok=True)
         with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as z:
             for file in files:
                 info = zipfile.ZipInfo(file.relative_to(skill.parent).as_posix(), (2020, 1, 1, 0, 0, 0))

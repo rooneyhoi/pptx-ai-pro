@@ -35,6 +35,15 @@ Foundations; information design; ten visual styles; animation; design intelligen
 These are recommended references, not a claim that every heuristic is experimentally validated. Review platform support and image licenses independently.
 
 
+## Build the skill package
+
+```bash
+python scripts/validate-links.py --root .
+python scripts/build-skill.py --root . --output dist/skill.zip
+```
+
+Each build deletes the existing `dist/skill.zip` and creates a fresh one. `dist/skill.zip` is tracked in git for easy sharing, so rebuild and commit it after changing any Markdown module.
+
 ## v1.1 module integration
 
 See [Module Index](MODULE-INDEX.md) and [Architectural Visualization](visual-representations/architectural-visualization/README.md). Choose a representation before choosing a visual style.
