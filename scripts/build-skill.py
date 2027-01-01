@@ -31,6 +31,8 @@ def build(root: Path, output: Path):
         for name in ('README.md', 'CHANGELOG.md', 'MODULE-INDEX.md'):
             if (root / name).is_file():
                 shutil.copy2(root / name, refs / name)
+                text = (refs / name).read_text(encoding='utf-8')
+                (refs / name).write_text(text.replace('](SKILL.md)', '](../SKILL.md)'), encoding='utf-8', newline='')
         if (root / 'agents' / 'ui_metadata.yaml').is_file():
             (skill / 'agents').mkdir()
             shutil.copy2(root / 'agents' / 'ui_metadata.yaml', skill / 'agents' / 'ui_metadata.yaml')

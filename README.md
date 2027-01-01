@@ -1,54 +1,40 @@
-# GitHub Actions build kit for Presentation Design System
+# AI-Agnostic Presentation Design System v1.0
 
-Copy `scripts/` and `.github/` into the root of your repository. Do not commit `dist/`.
+A Markdown-first, platform-independent library for planning, designing, producing and reviewing presentations. This is a **complete initial library**, not a guarantee of professional output without testing.
 
-## Expected repository layout
+## Start here
+1. Read `design-intelligence/presentation-brief.md` and `design-intelligence/decision-engine.md`.
+2. Read the relevant foundation and information-design modules.
+3. Choose a style from `visual-styles/` only after selecting a truthful representation.
+4. Follow `production/production-workflow.md`.
+5. Run `quality/qa-checklist.md` and `quality/test-suite.md`.
 
-```text
-presentation-design-system/
-  SKILL.md
-  README.md
-  foundations/
-  information-design/
-  visual-styles/
-  visual-representations/
-  motion/
-  design-intelligence/
-  production/
-  quality/
-  agents/ui_metadata.yaml     # optional
-  scripts/build-skill.py
-  scripts/validate-links.py
-  .github/workflows/build-skill.yml
-```
+## Priorities
+1. Truthful content and traceable evidence.
+2. Audience comprehension and accessibility.
+3. Appropriate representation and narrative.
+4. Visual craft and motion.
 
-Keep the Markdown modules at the repository root, as previously proposed. `SKILL.md` should link to these source paths (e.g. `visual-styles/technical-blueprint.md`). During packaging, the build script copies the modules to `presentation-designer/references/` and rewrites links in `SKILL.md` to match. Links within the modules remain valid because their relative folder structure is preserved.
+## Usage prompt
+“Read the Presentation Design System Markdown library. Build a presentation from my material. First identify audience, goal, evidence and viewing mode; plan the narrative and representation for each slide; choose visual style deliberately; create and render the slides using available tools; inspect every slide; report any unverified claims and limitations.”
 
-## Local build
+## What is included
+Foundations; information design; ten visual styles; animation; design intelligence; production contracts; QA and tests. No universal deployment adapter or executable PowerPoint renderer is included: use your AI app's available production tools.
 
-```bash
-python scripts/validate-links.py --root .
-python scripts/build-skill.py --root . --output dist/skill.zip
-```
+## Rule types
+**Constraint**: factual fidelity, legibility, accessibility and non-deceptive encoding. **Heuristic**: defaults that may be overridden with reasons. **Style choice**: context-sensitive aesthetics.
 
-## GitHub usage
+## Sources / reading
+- W3C WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- Nielsen Norman Group, Gestalt Principles: https://www.nngroup.com/articles/gestalt-principles/
+- Colin Ware, *Information Visualization: Perception for Design*.
+- Stephen Few, *Show Me the Numbers*.
+- Edward Tufte, *The Visual Display of Quantitative Information*.
+- Nancy Duarte, *Resonate*.
 
-- Push to `main`: validate and upload a downloadable Actions artifact (`presentation-designer-skill`).
-- Open a pull request to `main`: validate and build without publishing a release.
-- Push an annotated or lightweight tag such as `v1.2.0`: validate, build, and publish `skill.zip` as a GitHub Release asset.
-- `workflow_dispatch`: run manually from Actions.
+These are recommended references, not a claim that every heuristic is experimentally validated. Review platform support and image licenses independently.
 
-```bash
-git tag v1.2.0
-git push origin v1.2.0
-```
 
-Repository Actions must be enabled; GitHub Release creation needs `contents: write` permission. The release job runs only after a successful build. If a release with that tag already exists, the release command will fail rather than overwrite it.
+## v1.1 module integration
 
-## Boundaries
-
-- Local Markdown file targets are checked. Remote URLs and anchor fragments are not verified.
-- The build checks frontmatter presence and name/description, but is not a full semantic skill audit.
-- The ZIP must be under 25 MiB. It contains the Skill, not the build scripts or tests.
-- Existing installed AI Skills do not update automatically when GitHub builds a new ZIP.
-- This kit assumes the **flat source module layout** above, not the nested `references/design-system/` layout of the previous ZIP. Move the module folders to the repository root before using it.
+See [Module Index](MODULE-INDEX.md) and [Architectural Visualization](visual-representations/architectural-visualization/README.md). Choose a representation before choosing a visual style.
