@@ -27,7 +27,7 @@ def build(root: Path, output: Path):
         refs.mkdir(parents=True)
         for name in MODULES:
             if (root / name).is_dir():
-                shutil.copytree(root / name, refs / name, ignore=shutil.ignore_patterns('.DS_Store', '__pycache__'))
+                shutil.copytree(root / name, refs / name, ignore=shutil.ignore_patterns('.DS_Store', '__pycache__', '*.tmp'))
         for name in ('README.md', 'CHANGELOG.md', 'MODULE-INDEX.md'):
             if (root / name).is_file():
                 shutil.copy2(root / name, refs / name)
